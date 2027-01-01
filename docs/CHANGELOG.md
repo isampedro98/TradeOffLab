@@ -8,6 +8,9 @@ The format is intentionally lightweight during early development. A stricter rel
 
 ### Added
 
+- Provider-independent GitHub Actions quality baseline (API tests; web lint, typecheck and production build), documented in `docs/QUALITY.md`.
+- Offline decision CRUD, seed idempotence, export and duplicate-matrix-cell regression tests.
+- Repository engineering guidelines in `AGENTS.md`.
 - LiteLLM contract tests (`apps/api/tests/`) with mocked HTTP and stubbed generation services
 - Persistence and CRUD for `Option`, `Criterion`, `Assumption`, and `Evidence`
 - `TradeoffMatrix`, `AdversarialReview`, and `RecommendationMemo` persistence
@@ -16,6 +19,10 @@ The format is intentionally lightweight during early development. A stricter rel
 - Evidence workspace section and API routes
 - Alembic revisions through evidence, tradeoff, adversarial review, and recommendation tables
 - `docs/AUDIT.md` and `docs/ARCHITECTURE.md`
+
+### Fixed
+
+- Reject duplicate criterion-option cells before persisting a generated matrix, even if every expected pair is present.
 
 ### Changed
 
@@ -27,7 +34,7 @@ The format is intentionally lightweight during early development. A stricter rel
 - Generation provenance metadata on persisted artifacts
 - Retry/repair flow for failed structured outputs
 - Shared `packages/schemas` and reduced API/web type duplication
-- Automated tests and CI
+- Extend coverage and PostgreSQL integration/migration tests
 - Right-side decision trace panel in the UI
 
 ## [0.1.0-bootstrap] - 2026-05-25

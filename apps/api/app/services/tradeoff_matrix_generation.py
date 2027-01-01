@@ -158,7 +158,7 @@ class TradeoffMatrixGenerationService:
         returned_pairs = {
             (assessment.criterion_id, assessment.option_id) for assessment in generated_assessments
         }
-        if returned_pairs != expected_pairs:
+        if returned_pairs != expected_pairs or len(generated_assessments) != len(expected_pairs):
             raise ValueError(
                 "Generated tradeoff matrix did not cover every criterion-option pair exactly once."
             )
