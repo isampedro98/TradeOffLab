@@ -2,6 +2,10 @@
 
 This roadmap defines the intended sequence for TradeOffLab. It keeps the project anchored to decision engineering, local reproducibility, and structured AI outputs.
 
+## 2027 restart — active backlog
+
+The first domain to validate is Technology Lab (issue #1). Stabilize the existing MVP and establish quality gates (#2), validate local Ollama (#3), then define domain-specific labs (#4), deterministic scoring and sensitivity (#5), claim/evidence provenance (#6), and a controlled graph experiment (#7). Compare the components against a standalone LLM (#8). This is a research plan, not a statement of implemented features. See [quality baseline](QUALITY.md).
+
 ## Phase 0: Foundation
 
 Goal: make the repository coherent, runnable locally, and aligned on product boundaries.

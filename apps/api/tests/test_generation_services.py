@@ -466,3 +466,30 @@ def test_recommendation_memo_generation_persists_stubbed_response(
     assert response.memo.recommended_option_id == recommended_option_id
     assert response.memo.fallback_option_id == fallback_option_id
     assert len(response.memo.conditions) == 1
+
+def test_tradeoff_matrix_generation_rejects_duplicate_grid_cell(
+    db_session: Session,
+    seeded_decision: str,
+) -> None:
+    options = build_bootstrap_options(seeded_decision)
+    criteria = build_bootstrap_criteria(seeded_decision)
+    complete = [
+        TradeoffAssessmentCreate(
+            criterion_id=criterion.id,
+            option_id=option.id,
+            score=3.0,
+            rationale="Fixture assessment.",
+        )
+        for criterion in criteria
+        for option in options
+    ]
+    stub = StubLiteLLMClient(
+        responses={GeneratedTradeoffAssessmentPayload: _build_tradeoff_assessment_payload()},
+    )
+    service = TradeoffMatrixGenerationService(db_session, client=stub)
+    service._generate_assessments = lambda **_: [*complete, complete[0]]  # type: ignore[method-assign]
+
+    with pytest.raises(ValueError, match="every criterion-option pair"):
+        service.generate_for_decision(seeded_decision, TradeoffMatrixGenerationRequest())
+
+    assert service.tradeoff_matrix_repository.get_for_decision(seeded_decision) is None

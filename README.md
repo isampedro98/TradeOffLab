@@ -402,7 +402,7 @@ Useful API paths in the current build:
 - Generation: `POST .../criteria/generate`, `.../evidence/generate`, `.../assumptions/generate`, `.../tradeoff-matrix/generate`, `.../adversarial-review/generate`, `.../recommendation-memo/generate`
 - Artifacts: `GET .../tradeoff-matrix`, `.../adversarial-review`, `.../recommendation-memo`
 
-See `docs/ARCHITECTURE.md` and `docs/AUDIT.md` for module boundaries and gap analysis.
+See `docs/ARCHITECTURE.md` and `docs/AUDIT.md` for module boundaries and gap analysis, and [QUALITY.md](docs/QUALITY.md) for provider-independent CI and local checks.
 
 Variables that matter for the current local stack:
 
@@ -432,7 +432,7 @@ Still open for Phase 1 completion:
 - shared `packages/schemas` (types are duplicated between API and web today)
 - generation provenance and `DecisionTrace`
 - retry/repair on model validation failure
-- CI and broader test coverage (LiteLLM contract tests exist under `apps/api/tests/`; CRUD/export tests still pending)
+- broader test coverage and PostgreSQL integration/migration tests (CI baseline and offline CRUD/export checks are defined in `docs/QUALITY.md`)
 - right-side trace panel described in UI direction below
 
 ## Current Status
